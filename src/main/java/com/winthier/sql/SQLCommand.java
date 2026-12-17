@@ -132,7 +132,7 @@ public final class SQLCommand extends AbstractCommand<SQLPlugin> {
         for (Class<? extends SQLRow> row : sourceDatabase.getTables().keySet()) {
             String srcTable = sourceDatabase.getConfig().getDatabase() + "." + sourceDatabase.getTable(row).getTableName();
             String dstTable = destDatabase.getConfig().getDatabase() + "." + destDatabase.getTable(row).getTableName();
-            List<String> sqls = List.of("drop table " + dstTable,
+            List<String> sqls = List.of("drop table if exists " + dstTable,
                                         "create table " + dstTable + " like " + srcTable,
                                         "insert into " + dstTable + " select * from " + srcTable);
             for (String sql : sqls) {
