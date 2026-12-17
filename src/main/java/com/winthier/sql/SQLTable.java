@@ -411,12 +411,12 @@ public final class SQLTable<E extends SQLRow> {
         if (idColumn == null) throw new PersistenceException("No id column defined: " + clazz.getName());
         Iterator<E> iter = collection.iterator();
         StringBuilder sb = new StringBuilder();
-        sb.append((Integer) idColumn.getValue(iter.next()));
+        sb.append(idColumn.getValue(iter.next()));
         while (iter.hasNext()) {
-            sb.append(", ").append((Integer) idColumn.getValue(iter.next()));
+            sb.append(", ").append(idColumn.getValue(iter.next()));
         }
         try (Statement statement = connection.createStatement()) {
-            String sql = "DELETE FROM " + getTableName() + " WHERE " + idColumn.getColumnName() + " IN (" + sb.toString() + ")";
+            String sql = "DELETE FROM `" + getTableName() + "` WHERE `" + idColumn.getColumnName() + "` IN (" + sb.toString() + ")";
             database.debugLog(sql);
             return statement.executeUpdate(sql);
         } catch (SQLException sqle) {
