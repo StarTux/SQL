@@ -40,9 +40,9 @@ public final class SQLDatabase {
     private Config config;
     private Connection primaryConnection;
     private Connection asyncConnection;
-    private LinkedBlockingQueue<Runnable> asyncQueue;
-    private BukkitTask asyncWorker = null;
-    private Thread asyncThread = null;
+    private volatile LinkedBlockingQueue<Runnable> asyncQueue;
+    private volatile BukkitTask asyncWorker = null;
+    private volatile Thread asyncThread = null;
     private Semaphore asyncSemaphore = new Semaphore(1);
     private boolean doStop = false;
 
