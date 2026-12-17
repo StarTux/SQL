@@ -329,7 +329,7 @@ public final class SQLTable<E extends SQLRow> {
             sb.append(" ON DUPLICATE KEY UPDATE");
             columnIter = updateColumns.isEmpty() ? columnSet.iterator() : updateColumns.iterator();
             SQLColumn column = columnIter.next();
-            sb.append(" `").append(column.getColumnName()).append("`=VALUES(").append(column.getColumnName()).append(")");
+            sb.append(" `").append(column.getColumnName()).append("`=VALUES(`").append(column.getColumnName()).append("`)");
             while (columnIter.hasNext()) {
                 column = columnIter.next();
                 if (updateColumns.isEmpty() && column.isId()) continue;
