@@ -427,7 +427,7 @@ public final class SQLTable<E extends SQLRow> {
     protected E find(Connection connection, int id) {
         if (idColumn == null) throw new PersistenceException("No id column defined: " + clazz.getName());
         try (Statement statement = connection.createStatement()) {
-            String sql = "SELECT * FROM " + getTableName() + " WHERE " + idColumn.getColumnName() + " = " + id;
+            String sql = "SELECT * FROM `" + getTableName() + "` WHERE `" + idColumn.getColumnName() + "` = " + id;
             database.debugLog(sql);
             ResultSet result = statement.executeQuery(sql);
             E row;
