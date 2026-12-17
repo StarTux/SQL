@@ -13,7 +13,7 @@ import java.util.UUID;
  */
 enum SQLType {
     INT(Integer.class, int.class),
-    LONG(Long.class, int.class),
+    LONG(Long.class, long.class),
     FLOAT(Float.class, float.class),
     DOUBLE(Double.class, double.class),
     BOOLEAN(Boolean.class, boolean.class),
