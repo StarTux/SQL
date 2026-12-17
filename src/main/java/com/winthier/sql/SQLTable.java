@@ -806,15 +806,16 @@ public final class SQLTable<E extends SQLRow> {
         // --- Finder: create statements
 
         protected PreparedStatement getSelectStatement(Connection connection) throws SQLException {
+            final StringBuilder clause = new StringBuilder(sb);
             if (!order.isEmpty()) {
-                sb.append(" ORDER BY ").append(order.get(0));
+                clause.append(" ORDER BY ").append(order.get(0));
                 for (int i = 1; i < order.size(); ++i) {
-                    sb.append(", ").append(order.get(i));
+                    clause.append(", ").append(order.get(i));
                 }
             }
             if (limit > 0) {
-                sb.append(" LIMIT " + limit);
-                if (offset > -1) sb.append(" OFFSET " + offset);
+                clause.append(" LIMIT " + limit);
+                if (offset > -1) clause.append(" OFFSET " + offset);
             }
             final String columnNameList;
             if (columnList == null) {
@@ -826,18 +827,19 @@ public final class SQLTable<E extends SQLRow> {
                 }
                 columnNameList = String.join(", ", columnNames);
             }
-            String sql = "SELECT " + columnNameList + " FROM `" + getTableName() + "`" + sb.toString();
+            String sql = "SELECT " + columnNameList + " FROM `" + getTableName() + "`" + clause.toString();
             PreparedStatement statement = connection.prepareStatement(sql);
             SQLUtil.formatStatement(statement, values);
             return statement;
         }
 
         protected PreparedStatement getDeleteStatement(Connection connection) throws SQLException {
+            final StringBuilder clause = new StringBuilder(sb);
             if (limit > 0) {
-                sb.append(" LIMIT " + limit);
-                if (offset > -1) sb.append(" OFFSET " + offset);
+                clause.append(" LIMIT " + limit);
+                if (offset > -1) clause.append(" OFFSET " + offset);
             }
-            String sql = "DELETE FROM `" + getTableName() + "`" + sb.toString();
+            String sql = "DELETE FROM `" + getTableName() + "`" + clause.toString();
             PreparedStatement statement = connection.prepareStatement(sql);
             SQLUtil.formatStatement(statement, values);
             return statement;
