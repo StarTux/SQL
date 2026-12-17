@@ -41,6 +41,6 @@ final class Config {
     @Override
     public String toString() {
         return String.format("Config(host=%s port=%s database=%s prefix=%s user=%s password=%s)",
-                             host, port, database, prefix, user, password);
+                             host, port, database, prefix, user, password == null || password.isEmpty() ? "" : "***");
     }
 }
